@@ -1,12 +1,12 @@
 import { TbWorldWww } from "react-icons/tb";
 import { IoPhonePortrait, IoLogoFigma } from "react-icons/io5";
-import { FaGoogle } from "react-icons/fa";
+import { FaDatabase } from "react-icons/fa";
 
 const specialties = [
   { title: "Web development", Icon: TbWorldWww },
   { title: "Mobile development", Icon: IoPhonePortrait },
   { title: "UI/UX design", Icon: IoLogoFigma },
-  { title: "SEO", Icon: FaGoogle },
+  { title: "Database design", Icon: FaDatabase },
 ];
 
 const About = () => (

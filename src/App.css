@@ -69,8 +69,6 @@
 }
 .sidebar nav {
   --nav-gap: 2px;
-  --nav-duration: 340ms;
-  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -80,25 +78,10 @@
 }
 .nav-indicator {
   position: absolute;
-  inset: 0 0 auto;
-  height: calc(
-    (100% - (var(--nav-count) - 1) * var(--nav-gap)) / var(--nav-count)
-  );
+  inset: 0;
   background: var(--surface);
   border-radius: 5px;
   pointer-events: none;
-  transform: translateY(calc(var(--active-index) * (100% + var(--nav-gap))));
-  transition: transform var(--nav-duration) var(--nav-ease);
-}
-.nav-indicator::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--accent);
 }
 .sidebar nav a {
   position: relative;
@@ -112,35 +95,22 @@
   color: var(--muted);
   transition: color var(--motion-duration);
 }
-.sidebar nav a span {
-  transition: transform var(--nav-duration) var(--nav-ease);
+.nav-label {
+  position: relative;
 }
-.sidebar nav a::after {
-  content: "";
+.nav-chevron {
   position: absolute;
   right: 18px;
   width: 5px;
   height: 5px;
   border-top: 1px solid currentColor;
   border-right: 1px solid currentColor;
-  opacity: 0;
-  transform: translateX(-4px) rotate(45deg);
-  transition:
-    opacity var(--motion-duration),
-    transform var(--nav-duration) var(--nav-ease);
 }
 .sidebar nav a:hover {
   color: var(--ink);
 }
 .sidebar nav a[aria-current] {
   color: var(--accent);
-}
-.sidebar nav a[aria-current] span {
-  transform: translateX(4px);
-}
-.sidebar nav a[aria-current]::after {
-  opacity: 1;
-  transform: translateX(0) rotate(45deg);
 }
 .theme-toggle {
   display: flex;
@@ -177,7 +147,6 @@
 }
 .hero-copy {
   padding-bottom: 56px;
-  animation: intro 400ms var(--motion-ease) both;
 }
 .eyebrow {
   margin: 0 0 16px;
@@ -564,16 +533,6 @@
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 11px;
-}
-@keyframes intro {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 @media (min-width: 1440px) {
   .portfolio-shell {
