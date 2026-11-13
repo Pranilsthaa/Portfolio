@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shresthapranil.com.np/sitemap.xml

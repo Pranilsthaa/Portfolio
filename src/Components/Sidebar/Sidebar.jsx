@@ -74,7 +74,7 @@ const Sidebar = ({ activeLink }) => {
         <LayoutGroup id="portfolio-navigation">
           <motion.nav
             aria-label="Main navigation"
-            initial={reduceMotion ? false : { opacity: 0 }}
+            initial={import.meta.env.SSR || reduceMotion ? false : { opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: reduceMotion ? 0 : 0.6 }}

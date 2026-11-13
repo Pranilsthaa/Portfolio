@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
 const getInitialTheme = () => {
+  if (typeof window === "undefined") return false;
   try { return localStorage.getItem("theme") === "dark"; }
   catch { return false; }
 };
