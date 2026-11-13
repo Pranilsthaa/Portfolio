@@ -1,90 +1,56 @@
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
+import { useThemeStore } from "./Store/useStore";
 import Sidebar from "./Components/Sidebar/Sidebar";
 import About from "./sections/About";
 import Home from "./sections/Home";
 import Services from "./sections/Services";
-import HamIcon from "./Components/Hamburger menu/HamIcon";
 import Skills from "./sections/Skills";
 import Info from "./sections/Info";
 import Education from "./sections/Education";
 import Work from "./sections/Work";
 import Contact from "./sections/Contact";
 
+const sections = ["home", "about", "services", "skills", "education", "work", "contact"];
+
 function App() {
-  const [activeLink, setActiveLink] = useState("nav_link_0");
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const isDark = useThemeStore((state) => state.isDark);
+  const [activeLink, setActiveLink] = useState("home");
 
-  const homeRef = useRef(null);
-  const aboutRef = useRef(null);
-  const ServiceRef = useRef(null);
-  const skillsRef = useRef(null);
-  const educationRef = useRef(null);
-  const workRef = useRef(null);
-  const contactRef = useRef(null);
-
-  const handleScroll = () => {
-    const scrollPos = window.pageYOffset;
-    const refs = [
-      homeRef,
-      aboutRef,
-      ServiceRef,
-      skillsRef,
-      educationRef,
-      workRef,
-      contactRef,
-    ];
-    refs.forEach((ref, index) => {
-      // console.log(ref.current.offsetTop)
-      // console.log(index + "hegiht =" + ref.current.offsetHeight);
-      if (
-        ref.current &&
-        ref.current.offsetTop - 200 <= scrollPos &&
-        ref.current.offsetTop + ref.current.offsetHeight > scrollPos
-      ) {
-        setActiveLink(`nav_link_${index}`);
-      }
-    });
-  };
   useEffect(() => {
-    window.scrollTo(0, 0);
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const updateActiveSection = () => {
+      let active = "home";
+      for (const id of sections) {
+        if (document.getElementById(id)?.getBoundingClientRect().top <= 160) active = id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = "contact";
+      setActiveLink(active);
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   return (
-    <div className="dark:bg-[#292929]">
-      <div className="relative min-w-[250px]">
+    <div className={isDark ? "dark" : ""}>
+      <div className="portfolio-shell">
+        <a className="skip-link" href="#main">Skip to content</a>
         <Sidebar activeLink={activeLink} />
-      </div>
-      <div className="relative bg-gray-100 dark:bg-[#121212] lg:mr-[10%]">
-        <div className="max-w-[1920px] mx-auto lg:ml-[250px]">
-          <div id="home" ref={homeRef}>
-            <Home windowWidth={windowWidth} />
-          </div>
-          <div id="about" ref={aboutRef}>
-            <About />
-          </div>
-          <div id="services" ref={ServiceRef}>
-            <Services />
-          </div>
-          <div className="info" style={{ position: "relative" }}>
-            <Info />
-          </div>
-          <div id="skills" ref={skillsRef}>
-            <Skills />
-          </div>
-          <div id="education" ref={educationRef}>
-            <Education />
-          </div>
-          <div id="work" ref={workRef}>
-            <Work />
-          </div>
-          <div id="contact" ref={contactRef}>
-            <Contact />
-          </div>
-        </div>
+        <main id="main" className="main-content" tabIndex={-1}>
+          <section id="home" aria-labelledby="hero-title"><Home /></section>
+          <section id="about" aria-labelledby="about-title"><About /></section>
+          <section id="services" aria-labelledby="services-title"><Services /></section>
+          <Info />
+          <section id="skills" aria-labelledby="skills-title"><Skills /></section>
+          <section id="education" aria-labelledby="education-title"><Education /></section>
+          <section id="work" aria-labelledby="work-title"><Work /></section>
+          <section id="contact" aria-labelledby="contact-title"><Contact /></section>
+          <footer className="site-footer">© {new Date().getFullYear()} Pranil Shrestha</footer>
+        </main>
       </div>
     </div>
   );

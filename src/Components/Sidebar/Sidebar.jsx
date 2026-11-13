@@ -1,112 +1,92 @@
 /* eslint-disable react/prop-types */
-import myPIC from "/images/pp.jpg";
-import npFLAG from "/images/np.png";
-import { forwardRef, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useStore, useThemeStore } from "../../Store/useStore";
 import { IoIosSunny } from "react-icons/io";
 import { FaMoon } from "react-icons/fa";
 import HamIcon from "../Hamburger menu/HamIcon";
 
-const navLinks = [
-  { name: "HOME", href: "#home" },
-  { name: "ABOUT", href: "#about" },
-  { name: "SERVICES", href: "#services" },
-  { name: "SKILLS", href: "#skills" },
-  { name: "EDUCATION", href: "#education" },
-  { name: "WORK", href: "#work" },
-  { name: "CONTACT", href: "#contact" },
-];
+const navLinks = ["Home", "About", "Services", "Skills", "Education", "Work", "Contact"];
 
-const Sidebar = ({ activeLink }, ref) => {
+const Sidebar = ({ activeLink }) => {
   const isDark = useThemeStore((state) => state.isDark);
   const setIsDark = useThemeStore((state) => state.setIsDark);
-  const isHamIconClicked = useStore((state) => state.isHamIconClicked);
-  const setisHamIconClicked = useStore((state) => state.setisHamIconClicked);
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) {
-      setIsDark(savedTheme === "dark");
-    }
-  }, [setIsDark]);
+  const isOpen = useStore((state) => state.isHamIconClicked);
+  const setOpen = useStore((state) => state.setisHamIconClicked);
+  const sidebarRef = useRef(null);
 
   useEffect(() => {
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    try { localStorage.setItem("theme", isDark ? "dark" : "light"); }
+    catch { /* The theme still works when browser storage is unavailable. */ }
   }, [isDark]);
 
-  let sidebarRef = useRef(null);
-
-  function handleClick(event) {
-    if (sidebarRef.current && !sidebarRef.current.contains(event.target)) {
-      setisHamIconClicked();
-    }
-  }
   useEffect(() => {
-    if (isHamIconClicked) {
-      document.addEventListener("touchend", handleClick);
-    }
-    return () => {
-      document.removeEventListener("touchend", handleClick);
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const handleResize = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener("change", handleResize);
+    return () => desktop.removeEventListener("change", handleResize);
+  }, [setOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    sidebarRef.current?.querySelector("a")?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        document.getElementById("menu-toggle")?.focus();
+      }
+      if (event.key === "Tab") {
+        const controls = [document.getElementById("menu-toggle"), ...sidebarRef.current.querySelectorAll("a, button")];
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
     };
-  }, [isHamIconClicked]);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen, setOpen]);
+
+  const navigate = (id) => {
+    if (!isOpen) return;
+    setOpen(false);
+    const heading = document.querySelector(`#${id} h1, #${id} h2`);
+    if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
+  };
 
   return (
-    <div ref={sidebarRef}>
-      <div
-        className={`bg-[#efefef] dark:bg-[#1F1F1F] fixed min-w-[250px] min-h-[100lvh] flex flex-col items-center z-20 pt-[3rem] transition-ease duration-500 ${
-          isHamIconClicked ? "translate-x-0" : ""
-        } -translate-x-full  md:translate-x-0`}
-      >
-        <img
-          src={myPIC}
-          alt="profile picture"
-          className="rounded-full min-h-[135px] max-w-[135px] mb-[20px]"
-        />
-        <h1 className="mb-[10px] dark:text-white text-2xl font-playfair font-bold">
-          Pranil Shrestha
-        </h1>
-        <h2 className="mb-[20px] flex gap-2">
-          <span className="text-[#2C98F0]">Developer</span>{" "}
-          <img src={npFLAG} alt="np" height={20} width={20} />
-        </h2>
-        <ul className="flex flex-col items-center gap-[10px] text-sm tracking-[2px] font-poppins text-[#3d3d3d] hover:text-black">
-          {navLinks.map((link, index) => (
-            <li key={link.name} className="group flex flex-col items-center">
-              <a
-                href={link.href}
-                onClick={() => setisHamIconClicked()}
-                className={`${
-                  activeLink === `nav_link_${index}`
-                    ? "text-blue-500"
-                    : "dark:text-white text-slate-700"
-                } `}
-              >
-                {link.name}
-              </a>
-              <div
-                className={`relative w-[1px] h-[0.01rem] duration-500 transition-all ease-in-out group-hover:w-full group-hover:bg-[#3d3d3d] ${
-                  activeLink === `nav_link_${index}`
-                    ? "w-full bg-[#144be1]"
-                    : ""
-                }`}
-              />
-            </li>
-          ))}
-        </ul>
-        <button
-          className="mt-40 ml-32 dark:bg-black bg-gray-700 border-none text-white flex items-center justify-center border rounded-full w-12 h-12"
-          onClick={() => setIsDark()}
+    <>
+      <HamIcon />
+      {isOpen && <div className="menu-backdrop" onClick={() => { setOpen(false); document.getElementById("menu-toggle")?.focus(); }} aria-hidden="true" />}
+      <aside id="sidebar" ref={sidebarRef} className={`sidebar ${isOpen ? "is-open" : ""}`} aria-label="Profile and navigation">
+        <a href="#home" className="profile-link" onClick={() => navigate("home")}>
+          <img src="/images/pp.jpg" alt="" className="profile-photo" width="112" height="112" />
+          <span className="profile-name">Pranil Shrestha</span>
+        </a>
+        <p className="profile-role">Developer <span>based in Nepal</span></p>
+        <nav
+          aria-label="Main navigation"
+          style={{
+            "--active-index": Math.max(0, navLinks.findIndex((name) => name.toLowerCase() === activeLink)),
+            "--nav-count": navLinks.length,
+          }}
         >
-          {isDark ? (
-            <IoIosSunny size={28} color="yellow" />
-          ) : (
-            <FaMoon size={20} color="white" />
-          )}
+          <span className="nav-indicator" aria-hidden="true" />
+          {navLinks.map((name) => {
+            const id = name.toLowerCase();
+            return <a key={id} href={`#${id}`} aria-current={activeLink === id ? "location" : undefined} onClick={() => navigate(id)}><span>{name}</span></a>;
+          })}
+        </nav>
+        <button type="button" className="theme-toggle" onClick={() => setIsDark()} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}>
+          {isDark ? <IoIosSunny size={20} aria-hidden="true" /> : <FaMoon size={15} aria-hidden="true" />}
+          <span>{isDark ? "Light mode" : "Dark mode"}</span>
         </button>
-      </div>
-      <div className="ml-1 pt-1">
-        <HamIcon />
-      </div>
-    </div>
+      </aside>
+    </>
   );
 };
 export default Sidebar;

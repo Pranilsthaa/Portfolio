@@ -1,20 +1,18 @@
 import { create } from "zustand";
 
 const getInitialTheme = () => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme === "dark";
+  try { return localStorage.getItem("theme") === "dark"; }
+  catch { return false; }
 };
 
 export const useThemeStore = create((set) => ({
-    isDark: getInitialTheme(),
-    setIsDark: (value) => {
-        set((state) => ({ isDark: value !== undefined ? value : !state.isDark }))
-    },
+  isDark: getInitialTheme(),
+  setIsDark: (value) => set((state) => ({ isDark: value ?? !state.isDark })),
 }));
 
 export const useStore = create((set) => ({
-    isHamIconClicked: false,
-    setisHamIconClicked: () => set((state) => ({
-        isHamIconClicked: !state.isHamIconClicked
-    })),
+  isHamIconClicked: false,
+  setisHamIconClicked: (value) => set((state) => ({
+    isHamIconClicked: value ?? !state.isHamIconClicked,
+  })),
 }));
