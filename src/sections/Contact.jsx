@@ -25,7 +25,7 @@ const Contact = () => {
     setLoading(true);
     setStatus(null);
     try {
-      await axios.post("https://mailapi-production-c6d4.up.railway.app/submit", formData, { timeout: 15000 });
+      await axios.post("https://still-sun-0627.pranilstha332.workers.dev/", formData, { timeout: 15000 });
       setStatus({ type: "success", message: "Thank you. Your message has been sent." });
       setFormData(emptyForm);
     } catch {
