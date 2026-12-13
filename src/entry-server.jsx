@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import App from "./App";
+import MobileWork from "./MobileWork";
 
-export function render() {
-  return renderToString(<App />);
+export function render(route) {
+  return renderToString(route === "/react-native/" ? <MobileWork /> : <App />);
 }

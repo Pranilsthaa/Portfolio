@@ -14,11 +14,11 @@ import { useThemeStore } from "./Store/useStore";
 
 const sections = [
   "home",
+  "work",
   "about",
   "services",
   "skills",
   "education",
-  "work",
   "contact",
 ];
 
@@ -64,12 +64,15 @@ function App() {
         </a>
         <Sidebar activeLink={activeLink} />
         <main id="main" className="main-content" tabIndex={-1}>
+          <section id="home" aria-labelledby="hero-title">
+            <Home />
+          </section>
           <motion.section
             {...sectionReveal}
-            id="home"
-            aria-labelledby="hero-title"
+            id="work"
+            aria-labelledby="work-title"
           >
-            <Home />
+            <Work />
           </motion.section>
           <motion.section
             {...sectionReveal}
@@ -99,13 +102,6 @@ function App() {
             aria-labelledby="education-title"
           >
             <Education />
-          </motion.section>
-          <motion.section
-            {...sectionReveal}
-            id="work"
-            aria-labelledby="work-title"
-          >
-            <Work />
           </motion.section>
           <motion.section
             {...sectionReveal}

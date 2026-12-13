@@ -5,11 +5,14 @@ import { createServer } from 'vite';
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 try {
   const { render } = await server.ssrLoadModule('/src/entry-server.jsx');
-  const template = await readFile('dist/index.html', 'utf8');
   const placeholder = '<div id="root"></div>';
-  if (!template.includes(placeholder)) throw new Error('Missing root element in the production HTML.');
-  await writeFile('dist/index.html', template.replace(placeholder, () => `<div id="root">${render()}</div>`));
-  console.log('Prerendered portfolio content into dist/index.html');
+  for (const route of ['/', '/react-native/']) {
+    const file = `dist${route}index.html`;
+    const template = await readFile(file, 'utf8');
+    if (!template.includes(placeholder)) throw new Error(`Missing root element in ${file}`);
+    await writeFile(file, template.replace(placeholder, () => `<div id="root">${render(route)}</div>`));
+    console.log('Prerendered', file);
+  }
 } finally {
   await server.close();
 }

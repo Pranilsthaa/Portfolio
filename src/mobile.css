@@ -1,0 +1,54 @@
+.mobile-work {
+  max-width: 890px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+.mobile-work nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: var(--space-section);
+  font-size: 14px;
+  color: var(--accent);
+}
+.mobile-work nav a:hover { text-decoration: underline; }
+.mobile-work h1 {
+  font: 600 clamp(38px, 6vw, 68px)/1.12 "Playfair Display", serif;
+  letter-spacing: -.04em;
+  color: var(--ink);
+  margin-bottom: 28px;
+  text-wrap: balance;
+}
+.mobile-work h2 { color: var(--ink); }
+.mobile-work section {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding-top: 48px;
+}
+.mobile-work p + p, .mobile-work .button { margin-top: 18px; }
+.table-demo {
+  margin-top: 24px;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+}
+.table-demo table { min-width: 100%; white-space: nowrap; }
+.table-demo caption { text-align: left; padding: 16px; }
+.table-demo th, .table-demo td {
+  padding: 12px 20px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.table-demo th { color: var(--ink); font-weight: 500; }
+.table-demo th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface-subtle);
+  text-align: left;
+}
+.table-demo button { color: var(--accent); padding: 5px 0; }

@@ -12,10 +12,10 @@ const specialties = [
 const About = () => (
   <div className="section-content">
     <p className="eyebrow">About me</p>
-    <h2 id="about-title">Practical solutions. Thoughtful details.</h2>
+    <h2 id="about-title">From web dashboards to mobile apps</h2>
     <div className="prose">
-      <p>I’m Pranil Shrestha, a developer working with React, React Native, and Express.js. I build web and mobile applications backed by PostgreSQL and MySQL.</p>
-      <p>My work ranges from ERP systems to mobile applications. I care about clear interfaces, maintainable code, and the details that make an application easy to use. Figma, Git, and GitHub are part of my day-to-day toolkit.</p>
+      <p>I’m Pranil Shrestha. I use React and Next.js for the web, React Native and Expo for mobile apps, and Express.js with PostgreSQL or MySQL for backend development.</p>
+      <p>My work on ERP systems and mobile interfaces has made me particularly interested in how people read data on small screens. One example is my React Native table, which keeps row labels visible as you scroll across columns.</p>
     </div>
     <div className="specialty-grid">
       {specialties.map(({ title, Icon }) => (

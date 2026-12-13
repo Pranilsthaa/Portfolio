@@ -6,7 +6,7 @@ import { IoIosSunny } from "react-icons/io";
 import { FaMoon } from "react-icons/fa";
 import HamIcon from "../Hamburger menu/HamIcon";
 
-const navLinks = ["Home", "About", "Services", "Skills", "Education", "Work", "Contact"];
+const navLinks = ["Home", "Work", "About", "Services", "Skills", "Education", "Contact"];
 
 const Sidebar = ({ activeLink }) => {
   const reduceMotion = useReducedMotion();

@@ -5,7 +5,7 @@ import { GoGitBranch } from "react-icons/go";
 
 const services = [
   { title: "Web development", description: "Full-stack applications built with React, Express.js, and PostgreSQL or MySQL.", Icon: FaLaptopCode },
-  { title: "Mobile development", description: "Cross-platform mobile applications built with React Native.", Icon: HiOutlineDevicePhoneMobile },
+  { title: "React Native development", description: "Android and iOS apps with local storage, reminders and native Google sign-in.", Icon: HiOutlineDevicePhoneMobile },
   { title: "UI/UX design", description: "Clear, considered interfaces and prototypes using Figma and Adobe XD.", Icon: PiFigmaLogoDuotone },
   { title: "Database design", description: "Relational schema design, SQL queries, and data modeling with PostgreSQL and MySQL.", Icon: FaDatabase },
   { title: "Performance", description: "Application and database improvements focused on speed and reliability.", Icon: FaTachometerAlt },
@@ -15,7 +15,7 @@ const services = [
 const Services = () => (
   <div className="section-content">
     <p className="eyebrow">Services</p>
-    <h2 id="services-title">How I can help</h2>
+    <h2 id="services-title">Web and mobile development services</h2>
     <div className="services-grid">
       {services.map(({ title, description, Icon }) => (
         <article key={title} className="service-card">
